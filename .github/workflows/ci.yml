@@ -26,3 +26,13 @@ jobs:
 
     - name: Run Jest tests
       run: npm test
+
+    - name: Pack and load the installed plugin
+      if: matrix.node-version == '24'
+      run: |
+        consumer=$(mktemp -d)
+        npm pack --pack-destination "$consumer"
+        cd "$consumer"
+        npm init -y
+        npm install --omit=dev ./*.tgz
+        node -e "require('@nu50218/homebridge-nature-remo-light-my-signal-id')"

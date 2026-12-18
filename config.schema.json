@@ -16,6 +16,11 @@
         "required": true,
         "default": "access-token-xxxxxxxxxx"
       },
+      "appliance_id": {
+        "title": "Appliance ID",
+        "type": "string",
+        "required": true
+      },
       "signal_id_on": {
         "title": "Signal ID for ON",
         "type": "string",
